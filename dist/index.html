@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WidgetKing — Floating desktop widgets</title>
+<meta name="description" content="Build a desktop that feels like yours. Try WidgetKing’s floating clock, stopwatch, focus timer and system monitor on three illustrated wallpapers.">
+<link rel="icon" href="crown.svg">
+<link rel="preload" href="alpine.webp" as="image" fetchpriority="high">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("starting");setTimeout(()=>document.documentElement.classList.remove("starting"),5000)</script>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body data-theme="sage" data-mode="day">
+<div id="welcome" role="status" aria-label="Loading WidgetKing"><div class="welcome-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 6.5a1 1 0 0 1 1.6-.9l4.7 3.7 3.8-6.5a1 1 0 0 1 1.8 0l3.8 6.5 4.7-3.7a1 1 0 0 1 1.6.9L20 17H4zM5 19h14a1.3 1.3 0 1 1 0 2.6H5A1.3 1.3 0 0 1 5 19Z"/></svg>WidgetKing</div><div class="loading-rail"><span class="loading-line"></span></div></div></div>
+<main>
+<section id="desktop" class="desktop" data-scene="alpine" aria-label="Interactive desktop preview">
+  <div class="backdrop" aria-hidden="true"><div class="wall alpine"></div><div class="wall coast"></div><div class="wall aurora"></div></div>
+  <header>
+    <a class="brand" href="#desktop"><i data-icon="crown"></i>WidgetKing</a>
+    <nav><a href="#widgets">Widgets</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
+    <button class="download top" data-download><i data-icon="download"></i> Download</button>
+    <button class="menu iconbtn" aria-label="Toggle navigation" aria-expanded="false"><i data-icon="menu"></i></button>
+  </header>
+  <div class="intro">
+    <h1>Your desktop, <em>elevated.</em></h1>
+    <p>A floating clock, stopwatch, and system monitor<br class="wide"> for your Windows or macOS desktop.</p>
+    <div class="actions">
+      <button class="primary" data-download><i data-icon="windows"></i><i data-icon="apple"></i><span>Get free demo</span></button>
+      <button class="secondary" id="try"><i data-icon="expand"></i>Try playground</button>
+    </div>
+  </div>
+  <div class="playTop"><span class="brand"><i data-icon="crown"></i>WidgetKing</span><button class="closePlay secondary"><i data-icon="shrink"></i>Exit playground</button></div>
+  <div id="surface">
+    <article id="clock" class="widget" tabindex="0" aria-label="Clock. Move using arrow keys.">
+      <div class="hint">Drag me!<svg viewBox="0 0 75 49" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4C10 25 30 42 68 32M54 24Q64 29 70 31L60 45"/></svg></div>
+      <div class="clockrow"><time id="time">10:08</time><button id="ampm" aria-label="Switch between 12 and 24 hour time" title="Switch clock format">AM</button></div>
+      <div class="date"><i data-icon="sun"></i><span id="date">Monday, June 15</span></div>
+    </article>
+    <article class="widget" id="stats" tabindex="0" aria-label="System monitor with sample data. Move using arrow keys.">
+      <div class="memory-heading"><strong>Memory</strong><span>23.3 GB total</span></div>
+      <div class="gauge">
+        <svg class="ticks" viewBox="0 0 200 100" aria-hidden="true"></svg>
+        <div class="reading"><div>33<small>%</small></div><span>in use</span></div>
+      </div>
+      <div class="memory-foot"><span>7.8 GB used</span><span>15.5 GB available</span></div>
+      <div class="bubbles"><div>7.8<small>GB used</small></div><div>15.5<small>GB available</small></div></div>
+      <div class="row cpu"><i data-icon="cpu"></i><span>CPU</span><svg viewBox="0 0 112 33" preserveAspectRatio="none" class="plot" aria-hidden="true"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".5"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="area" fill="url(#fade)"/><path class="line" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><b id="usage">24%</b></div>
+      <div class="row ram"><i data-icon="ram"></i><span>RAM</span><div class="bars"></div><b>33%</b></div>
+      <div class="row battery"><i data-icon="battery"></i><span>Battery</span><div class="bars"></div><b>86%</b></div>
+      <button class="statsNext" aria-label="Change system monitor view" title="Change system monitor view"><i data-icon="layers"></i></button>
+      <span class="sample">Sample data</span>
+    </article>
+    <article class="widget" id="focus" tabindex="0" aria-label="Stopwatch and focus timer. Move using arrow keys.">
+      <div class="stem" aria-hidden="true"></div>
+      <button class="more" title="Switch between stopwatch and timer" aria-label="Choose timer mode" aria-expanded="false"><span class="watchLabel">Stopwatch</span><i data-icon="chevron"></i></button>
+      <div class="timerline"><time id="count">00:00</time><span class="centis">.00</span></div>
+      <button class="start" aria-label="Start stopwatch"><i data-icon="play"></i>Ready</button>
+      <div class="track"><div></div></div>
+      <div class="timerMenu popup" hidden><button class="watchMode" aria-pressed="true"><i data-icon="timer"></i>Stopwatch</button><strong>Focus minutes</strong><div class="durations"><button>15</button><button>25</button><button>50</button></div><button id="restart"><i data-icon="undo"></i>Reset</button></div>
+    </article>
+  </div>
+  <div class="dock" role="group" aria-label="Preview controls">
+    <button class="themeTrigger" aria-label="Choose colour theme" aria-expanded="false"><span class="paletteMark"></span><span class="paletteName">Sage</span><i data-icon="chevron"></i></button>
+    <div class="popup paletteMenu" hidden><strong>Colour theme</strong><div class="themeList" role="group" aria-label="Widget palettes"></div><div class="modeList" role="group" aria-label="Widget appearance"><button data-mode-select="day"><i data-icon="sun"></i>Light</button><button data-mode-select="night"><i data-icon="moon"></i>Dark</button></div></div>
+    <div class="divider"></div>
+    <div class="scenes">
+      <button class="alpine" data-bg="alpine" aria-label="Alpine meadow wallpaper" title="Alpine meadow" aria-pressed="true"></button>
+      <button class="coast" data-bg="coast" aria-label="Sunset coast wallpaper" title="Sunset coast" aria-pressed="false"></button>
+      <button class="aurora" data-bg="aurora" aria-label="Northern lights wallpaper" title="Northern lights" aria-pressed="false"></button>
+    </div>
+    <div class="divider"></div>
+    <button class="iconbtn settings" aria-expanded="false" aria-label="Customize widgets" title="Customize widgets"><i data-icon="sliders"></i></button>
+    <button class="iconbtn reset" aria-label="Reset layout" title="Reset layout"><i data-icon="undo"></i></button>
+    <div class="popup panel" hidden>
+      <strong>Customize widgets</strong>
+      <label>Clock<input type="checkbox" data-widget="clock" checked></label>
+      <label>System monitor<input type="checkbox" data-widget="stats" checked></label>
+      <label>Stopwatch &amp; timer<input type="checkbox" data-widget="focus" checked></label>
+      <hr><label>Dark mode<input type="checkbox" id="light"></label>
+      <label>Lock positions<input type="checkbox" id="lock"></label>
+    </div>
+  </div>
+  <div role="status" class="toast"></div>
+</section>
+<div class="below">
+  <section id="widgets" aria-labelledby="widgets-title">
+    <div class="studio">
+      <div class="studio-art">
+        <div class="screen alpine">
+          <div id="mirror" aria-hidden="true" inert></div>
+          <button id="openWidget"><i data-icon="expand"></i><span>Try the clock</span></button>
+        </div>
+        <div class="steam" aria-hidden="true"><b></b><b></b><b></b></div>
+        <button class="cat" aria-label="Pet the sleeping cat" title="Pet the cat"><span aria-hidden="true">z</span><span aria-hidden="true">z</span><span aria-hidden="true">z</span></button>
+      </div>
+      <div class="studio-intro">
+        <h2 id="widgets-title">Meet the <em>widgets.</em></h2>
+        <div class="choices" role="group" aria-label="Widget on display">
+          <button aria-pressed="true" data-tab="clock"><i data-icon="clock"></i>Clock</button>
+          <button aria-pressed="false" data-tab="stats"><i data-icon="cpu"></i>System<span> monitor</span></button>
+          <button aria-pressed="false" data-tab="focus"><i data-icon="timer"></i>Timer</button>
+        </div>
+        <p class="widget-copy" aria-live="polite">Your local time and date, in 12 or 24 hours.</p>
+      </div>
+    </div>
+  </section>
+
+    <section id="features" class="wrap" aria-labelledby="features-title">
+      <div class="feature-intro">
+        <h2 id="features-title">Find your <em>colours.</em></h2>
+        <p>Choose a palette, then slide to compare light and dark.</p>
+        <div class="themeBar" role="group" aria-label="Compare colour themes"></div>
+      </div>
+      <div class="compare">
+        <div class="pane moonlight" aria-hidden="true">
+          <div class="glass-name"><i data-icon="moon"></i>Dark</div>
+          <div class="pair" inert></div>
+        </div>
+        <div class="pane alpine light" aria-hidden="true">
+          <div class="glass-name"><i data-icon="sun"></i>Light</div>
+          <div class="pair" inert></div>
+        </div>
+        <div class="split" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M8 6v12m4-12v12m4-12v12"/></svg></b></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark themes" aria-valuetext="50% light">
+      </div>
+      <div class="scene-tools">
+        <button id="swap"><i data-icon="move"></i>Swap positions</button>
+        <button id="clearView"><i data-icon="eye"></i><span>Hide widgets</span><kbd>W</kbd></button>
+      </div>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap lake-info">
+        <div class="faq-title">
+          <h2 id="faq-title">Still <em>curious?</em></h2>
+          <button class="lake-download" data-download><i data-icon="download"></i>Get free demo</button>
+        </div>
+        <div class="questions">
+          <details name="faq"><summary>Can I use WidgetKing offline?</summary><p>Yes. Download the free playground and open the HTML file in your browser. The artwork, clock, stopwatch and timer all work without a connection.</p></details>
+          <details name="faq"><summary>Does it run directly on my desktop?</summary><p>The demo runs in a browser tab on Windows or macOS. The native installers for floating widgets on your wallpaper are coming soon.</p></details>
+          <details name="faq"><summary>Are the system readings live?</summary><p>The clock, stopwatch and timer use your device’s time. The memory dial, CPU graph and battery readings are simulated, so the demo never needs access to your hardware.</p></details>
+          <details name="faq"><summary>How do I change a widget’s appearance?</summary><p>Open the colour swatch in the desktop dock to choose a palette and switch between light and dark. Use the layers button on the memory widget to change the readout. Tap Stopwatch to choose a focus timer instead.</p></details>
+          <details name="faq"><summary>How do I lock or reset my layout?</summary><p>Drag the widgets into place in the playground, then open the sliders menu and turn on Lock positions. The circular reset button restores all three widgets without stopping your timer.</p></details>
+          <details name="faq"><summary>Can I hide all the widgets at once?</summary><p>Press W in the playground to hide the widgets. Press it again to bring them back. To hide just one, use the sliders menu next to the wallpapers.</p></details>
+        </div>
+      </div>
+      <footer>
+        <div class="wrap">
+          <a class="brand" href="#desktop"><i data-icon="crown"></i>WidgetKing</a>
+          <a href="#desktop" class="back">Back to desktop</a>
+        </div>
+      </footer>
+    </section>
+</div>
+</main>
+<dialog aria-labelledby="dlTitle">
+  <div class="alpine poster"><i data-icon="crown"></i><button class="iconbtn dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="info"><h3 id="dlTitle">Get WidgetKing</h3>
+  <p>Take the playground offline. Open the downloaded HTML file in your browser to use the clock, stopwatch, focus timer and simulated system monitor.</p>
+  <a class="primary" download="WidgetKing.html" href="WidgetKing.html"><i data-icon="download"></i>Download offline playground</a>
+  <p class="backup">If the download doesn’t start, <a href="WidgetKing.html" target="_blank" rel="noopener">open the demo</a> and use Save page as.</p>
+  <div class="availability"><i data-icon="windows"></i>Windows installer<span>Coming soon</span></div>
+  <div class="availability"><i data-icon="apple"></i>macOS installer<span>Coming soon</span></div>
+  </div>
+</dialog>
+</body></html>

@@ -252,7 +252,6 @@ for(let n=0;n<=30;n++){
  const x=100-93*cs,y=98-93*sn;
  const node=document.createElementNS('http://www.w3.org/2000/svg','line');
  for(const [key,value] of Object.entries({x1:x,y1:y,x2:x+cs*10,y2:y+sn*10,stroke:'currentColor','stroke-width':4,'stroke-linecap':'round',opacity:n<=10?1:.21}))node.setAttribute(key,value);
- node.style.setProperty('--index',n);
  $('.ticks').append(node);
  if(n===10)for(const radius of [9,3.6]){
    const dot=document.createElementNS(node.namespaceURI,'circle');
@@ -262,50 +261,15 @@ for(let n=0;n<=30;n++){
 }
 
 
-// Animate the actual distance between layouts. The widgets stay in the
-// normal drag coordinate system and can be picked up mid-transition.
-const travelAnimations=new WeakMap();
-function widgetOrigins(){
- if(motion.matches||$('#welcome')||scrollY>innerHeight*.45||!surface.animate)return null;
- return widgets.map(card=>card.getBoundingClientRect());
-}
-function settleWidgets(origins){
- if(!origins)return;
- const targets=widgets.map(card=>{
-   travelAnimations.get(card)?.cancel();
-   return card.getBoundingClientRect();
- });
- widgets.forEach((card,i)=>{
-   const a=origins[i],b=targets[i];
-   if(!a.width||!b.width)return;
-   const dx=a.left-b.left+(a.width-b.width)/2;
-   const dy=a.top-b.top+(a.height-b.height)/2;
-   const from='translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+')';
-   const travel=card.animate([{transform:from},{transform:'none'}],
-    {duration:575,delay:i*42,easing:'cubic-bezier(.2,.8,.23,1)',fill:'backwards'});
-   travelAnimations.set(card,travel);
- });
-}
-for(const card of widgets)card.addEventListener('pointerdown',()=>{
- const travel=travelAnimations.get(card);
- if(!travel||travel.playState==='finished')return;
- const rect=card.getBoundingClientRect(), bounds=surface.getBoundingClientRect();
- travel.cancel();
- if(!$('#lock').checked)place(card,rect.left-bounds.left,rect.top-bounds.top);
-},{capture:true});
-
 $('.reset').onclick=()=>{
- const origins=widgetOrigins();
  priorLayout=null;positions.clear();widgets.forEach(w=>w.removeAttribute('style'));
  toggles.forEach(b=>b.checked=true);$('#lock').checked=false;
- desk.classList.remove('locked','used');concealed=false;syncWidgets();settleWidgets(origins);announce('Layout restored');
+ desk.classList.remove('locked','used');concealed=false;syncWidgets();announce('Layout restored');
 };
 function playground(on){
- const origins=widgetOrigins();
  if(!on&&priorLayout){toggles.forEach((b,i)=>b.checked=priorLayout[i]);positions.clear();widgets.forEach(w=>w.removeAttribute('style'));priorLayout=null}
  closeMenus();window.scrollTo({top:0,behavior:'instant'});
  document.body.classList.toggle('playing',on);concealed=false;syncWidgets();
- settleWidgets(origins);
  (on?$('.closePlay'):$('#try')).focus({preventScroll:true});
 }
 $('#try').onclick=()=>playground(true);
@@ -462,7 +426,7 @@ function paintLandscape(){
  landscape.style.setProperty('--haze',(shade+.45*water).toFixed(4));
  landscape.style.transform=offset||focus?'translate3d(0,'+offset+'px,0) scale('+(1+.055*focus).toFixed(5)+')':'none';
  if(soft.isConnected)soft.style.opacity=focus.toFixed(4);
- const strength=Math.max(1-blend(away*1.45),.9*blend((water-.52)/.48));
+ const strength=1-blend(away*1.45);
  landscape.style.setProperty('--sky-opacity',strength.toFixed(3));
  if(skyHidden!==(strength===0)){skyHidden=strength===0;pauseSky()}
 }
@@ -594,64 +558,6 @@ const dialog=$('dialog');
 all('[data-download]').forEach(btn=>btn.onclick=()=>{closeMenus();dialog.showModal()});
 $('.dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-
-// A small, fixed number of drifting seeds in daylight and fireflies at dusk.
-// Negative delays populate the meadow as soon as the scene opens.
-const motes=$('.motes');
-for(let i=0;i<22;i++){
- const seed=document.createElement('span');
- seed.style.left=((i*37+2)%101)+'%';
- seed.style.top=(76+(i*17)%30)+'%';
- seed.style.setProperty('--start',-(i*2.74%9)+'s');
- seed.style.setProperty('--size',3+(i*7)%5+'px');
- seed.style.setProperty('--span',5.2+(i*1.46)%5+'s');
- motes.append(seed);
-}
-
-// Keep the layout readable before and after each entrance and when JS motion is unavailable.
-function flourish(node,frames,duration=490,delay=0){
- if(motion.matches||!node?.animate)return;
- node.animate(frames,{duration,delay,easing:'cubic-bezier(.2,.77,.23,1)',fill:'backwards'});
-}
-function welcomeSection(node){
- const illustration=node.matches('.studio-art,.compare');
- const stagger=node.matches('.questions details')?Array.from(node.parentElement.children).indexOf(node)*46:0;
- flourish(node,[
-  {opacity:.12,transform:illustration?'translateY(45px) scale(.935)':'translateY(24px)'},
-  {opacity:1,transform:'translateY(0) scale(1)'}
- ],illustration?840:620,stagger);
-}
-if('IntersectionObserver' in window){
- const presented=new WeakSet();
- const enters=new IntersectionObserver(entries=>{
-   for(const entry of entries){
-     const node=entry.target;
-     node.classList.toggle('in-view',entry.isIntersecting);
-     if(!entry.isIntersecting||presented.has(node))continue;
-     presented.add(node);
-     welcomeSection(node);
-   }
- },{threshold:.05,rootMargin:'0px 0px -4%'});
- all('.studio-intro,.studio-art,.feature-intro,.compare,.scene-tools,.faq-title,.questions details').forEach(node=>enters.observe(node));
-}
-function popIn(node){
- flourish(node,[{transform:'scale(.94)'},{transform:'scale(1.025)',offset:.52},{transform:'scale(1)'}],420);
-}
-for(const widget of widgets)widget.addEventListener('lostpointercapture',()=>popIn(widget));
-$('.statsNext').addEventListener('click',()=>popIn($('#stats')));
-$('.start').addEventListener('click',()=>popIn($('.timerline')));
-$('#ampm').addEventListener('click',()=>popIn($('.clockrow')));
-all('[data-pick],[data-mode-select]').forEach(button=>button.addEventListener('click',()=>{
- const cards=button.closest('.themeBar')?all('.pair'):widgets;
- cards.forEach((card,i)=>flourish(card,[{transform:'translateY(0)'},{transform:'translateY(-7px)',offset:.4},{transform:'translateY(0)'}],440,i*50));
-}));
-$('.cat').addEventListener('click',()=>{
- if(motion.matches)return;
- for(const [i,heart] of all('.cat span').entries()){
-  flourish(heart,[{opacity:1,transform:'translate(0,0) scale(.6)'},{opacity:0,transform:'translate('+(i-1)*1.6+'em,-3.4em) scale(1.55)'}],1100,85*i);
- }
-});
-
 graph();showTime();tick();
 setInterval(tick,1000);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{

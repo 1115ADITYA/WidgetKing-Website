@@ -679,116 +679,6 @@ body[data-theme=ember][data-mode=day] #surface #clock .date i{color:#331f1c}
  .playing .dock button{max-height:34px}
  .playing .backdrop .wall{background-size:cover}
 }
-
-
-/* Wind, buoyancy and short wing beats use separate transforms. */
-.sky svg{display:block}
-.aerostat{position:absolute;top:29%;right:10%;width:clamp(46px,min(5.3vw,8.1vh),104px);color:#ed5534;
- animation:airCurrent 16s ease-in-out -4s infinite alternate}
-.aerostat svg{width:100%;transform-origin:50% 32%;animation:buoy 5.2s ease-in-out infinite alternate}
-.aerostat.far{top:33%;left:9%;right:auto;width:clamp(26px,min(3vw,4.6vh),56px);color:#168d91;opacity:.87;
- animation:airCurrent 19s ease-in-out -12s infinite alternate-reverse}
-.far svg{animation-delay:-3s;animation-duration:4.1s}
-.burner{animation:flame 4s ease-in-out infinite}
-@keyframes flame{0%,68%,100%{opacity:.12}78%,92%{opacity:1}}
-@keyframes airCurrent{from{transform:translate3d(-46%,7%,0)}to{transform:translate3d(100%,-65%,0)}}
-@keyframes buoy{
- 0%{transform:translateY(8%) rotate(4deg)}
- 50%{transform:translateY(-7%) rotate(-3deg)}
- 100%{transform:translateY(1%) rotate(2deg)}
-}
-.west{animation-duration:13s}
-.east{animation-duration:18s;animation-delay:-11s}
-.flock{animation-duration:21s;animation-delay:-5s}
-.butterfly{position:absolute;top:85%;left:9%;width:clamp(21px,2.45vw,44px);color:#ff9f24;
- animation:meander 10s ease-in-out -2s infinite alternate}
-.butterfly.second{left:auto;right:17%;top:84%;width:clamp(15px,1.8vw,32px);color:#ffebaa;animation-duration:8.5s;animation-delay:-6s;animation-direction:alternate-reverse}
-.butterfly svg{width:100%;animation:wingbeats .34s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px #33240842)}
-.second svg{animation-duration:.27s}
-@keyframes meander{
- 0%{transform:translate3d(-4vw,3vh,0) rotate(28deg)}
- 22%{transform:translate3d(1vw,-6vh,0) rotate(-20deg)}
- 38%{transform:translate3d(-1vw,-3vh,0) rotate(8deg)}
- 68%{transform:translate3d(6vw,1vh,0) rotate(41deg)}
- 81%{transform:translate3d(9vw,-5vh,0) rotate(-7deg)}
- 100%{transform:translate3d(7vw,-8vh,0) rotate(-30deg)}
-}
-@keyframes wingbeats{from{transform:scaleX(.28) rotate(6deg)}to{transform:scaleX(1) translateY(-13%)}}
-[data-scene=coast] .butterfly{display:none}
-[data-scene=coast] .aerostat{color:#ba3046}
-[data-scene=coast] .far{color:#344466}
-.motes{position:absolute;inset:0;overflow:hidden}
-.motes span{position:absolute;width:var(--size);height:var(--size);border-radius:100% 0 100% 30%;background:#fff5c4;
- box-shadow:0 0 6px #fff4be9c;animation:updraft var(--span) ease-in-out var(--start) infinite;opacity:0}
-.motes span:nth-child(3n){background:#ffcf55}
-[data-scene=coast] .motes span,[data-scene=aurora] .motes span{border-radius:50%;background:#ffe091;box-shadow:0 0 5px 2px #ffae45be,0 0 12px 4px #ffc2496b}
-[data-scene=aurora] .motes span{background:#dcffef;box-shadow:0 0 6px 2px #69ffd2b8,0 0 16px 4px #60ebefa6}
-@keyframes updraft{
- 0%{transform:translate3d(-4vw,10vh,0) rotate(0);opacity:0}
- 21%{opacity:.95}
- 42%{transform:translate3d(3vw,-3vh,0) rotate(155deg);opacity:.46}
- 61%{opacity:.94}
- 100%{transform:translate3d(9vw,-23vh,0) rotate(390deg);opacity:0}
-}
-.starlight .meteor{animation-duration:7.5s;animation-delay:-6.8s;height:2px;box-shadow:0 0 7px #bbf6ff78}
-.starlight .meteor.trail{left:39%;top:5%;width:5.6vw;animation-duration:10s;animation-delay:-5.8s}
-.starlight .northern-glow{animation-duration:4.8s}
-.aurora-veil{position:absolute;width:85%;height:36%;left:14%;top:4%;
- -webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%);
- animation:lights 6s ease-in-out infinite alternate}
-.aurora-veil:before{content:"";position:absolute;inset:0;
- background:repeating-linear-gradient(103deg,#7effe71c 1%,transparent 3%,#9dffe628 4%,transparent 7%),linear-gradient(90deg,#11a7df,#57ffb9,#76e5ff,#70ffbe);
- -webkit-mask-image:radial-gradient(ellipse 62% 56% at 50% 0%,transparent 30%,#000 64%,transparent 73%);
- mask-image:radial-gradient(ellipse 62% 56% at 50% 0%,transparent 30%,#000 64%,transparent 73%)}
-@keyframes lights{from{transform:translate3d(-15%,30%,0) rotate(-12deg) scaleY(.8);opacity:.16}to{transform:translate3d(8%,4%,0) rotate(-21deg) scaleY(1.37);opacity:.49}}
-@media(max-width:1020px){
- .aerostat{right:8%;top:35%;width:42px}.aerostat.far{left:6%;top:36%;width:25px}
-}
-@media(max-width:760px){
- .aerostat{right:13%;top:43%;width:31px;animation-name:airCurrentMobile}
- .aerostat.far{left:6.5%;top:21%;width:20px;animation-name:airCurrentMobile}
- .playing .aerostat{top:12%;right:19%}.playing .aerostat.far{top:48%;left:12%}
- .flock{animation-duration:16s;animation-delay:-4.5s}
- .butterfly{top:76%;left:7%}.butterfly.second{top:76%;right:12%}
- .motes span:nth-child(even){display:none}
-}
-@keyframes airCurrentMobile{from{transform:translate3d(-87%,8%,0)}to{transform:translate3d(50%,-27%,0)}}
-@media(max-height:580px) and (orientation:landscape){
- .playing .aerostat{right:7%;top:52%;width:27px}
- .playing .aerostat.far{left:7%;top:61%;width:18px}
-}
-@media(prefers-reduced-motion:no-preference){
- .revealed .hint{animation:beckon 3.4s ease-in-out 1.3s infinite}
- .revealed .hint path{stroke-dasharray:135;animation:drawHint 1.2s .82s both}
- @keyframes drawHint{from{stroke-dashoffset:135}to{stroke-dashoffset:0}}
- @keyframes beckon{0%,60%,100%{translate:0 0}74%{translate:4px 5px}86%{translate:1px 0}}
- .revealed #stats .ticks line{animation:meterOn .52s calc(.56s + var(--index)*.024s) backwards}
- @keyframes meterOn{from{opacity:0}55%{opacity:1}}
- .revealed #stats .ticks circle:last-child{transform-box:fill-box;transform-origin:center;animation:pulseMark 3.4s 1s ease-in-out infinite}
- @keyframes pulseMark{0%,60%,100%{transform:scale(1)}80%{transform:scale(1.5)}}
- .revealed #clock .date i{animation:sunrise 24s linear infinite}
- @keyframes sunrise{to{transform:rotate(360deg)}}
- #surface #focus:has(.start[data-state="Pause"]) .stem:before{transform:translate(-50%,55%)}
- .stem:before{transition:transform .2s ease}
- .dock .popup:not([hidden]),.timerMenu:not([hidden]),dialog[open] .info{animation:openTools .33s cubic-bezier(.2,.8,.22,1.15) both;transform-origin:50% 100%}
- @keyframes openTools{from{opacity:0;scale:.93;translate:0 9px}to{opacity:1;scale:1;translate:0 0}}
- .scenes button[aria-pressed=true]{animation:selectScene .5s ease-out}
- @keyframes selectScene{0%{scale:.85}55%{scale:1.17}100%{scale:1}}
- .questions details[open] p{animation:openAnswer .36s ease-out}
- @keyframes openAnswer{from{opacity:0;translate:0 -7px}}
- .screen:after{background:linear-gradient(115deg,transparent 38%,#fcffff40 47%,#fff1 49%,transparent 62%) right center/360% 100% no-repeat}
- .in-view .screen:after{animation:reflection 7s .55s ease-in-out infinite}
- @keyframes reflection{0%{background-position:right center}30%,100%{background-position:left center}}
- .in-view .split b svg{animation:nudge 4s .8s ease-in-out infinite}
- @keyframes nudge{0%,38%,100%{transform:translateX(0)}10%,28%{transform:translateX(-4px)}19%{transform:translateX(4px)}}
-}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- .dock .iconbtn:hover i,.themeTrigger:hover .paletteMark,.themeBar button:hover .paletteMark{transform:rotate(22deg)}
- .dock i,.paletteMark,.brand i,.choices i{transition:transform .38s cubic-bezier(.23,.8,.35,1.5)}
- .brand:hover i{transform:translateY(-4px) rotate(-12deg)}
- .choices button:hover i{transform:scale(1.18) rotate(-9deg)}
- .scenes button:hover{transform:translateY(-4px) scale(1.12)}
-}
 </style>
 
 </head>
@@ -813,50 +703,6 @@ body[data-theme=ember][data-mode=day] #surface #clock .date i{color:#331f1c}
           <use href="#cloudBank"/>
         </svg>
         <svg class="wisp east" viewBox="0 0 420 80"><use href="#cloudBank"/></svg>
-        <div class="aerostat">
-          <svg viewBox="0 0 100 139">
-            <defs>
-              <radialGradient id="silk" cx=".29" cy=".23" r=".81">
-                <stop stop-color="#fffce0" stop-opacity=".4"/><stop offset=".46" stop-color="#ffb34a" stop-opacity=".04"/>
-                <stop offset=".8" stop-color="#4b183d" stop-opacity=".21"/><stop offset="1" stop-color="#26183b" stop-opacity=".6"/>
-              </radialGradient>
-              <path id="envelope" d="M50 2C21 2 3 18 3 45C3 69 24 89 40 107L43 112H57L60 107C76 89 97 69 97 45C97 18 79 2 50 2Z"/>
-              <g id="flight">
-                <path d="M40 106L45 127M60 106L55 127M47 110L48 126M53 110L52 126" stroke="#504238" stroke-width="1.4"/>
-                <path fill="#754933" d="M42 124H58L56 136H44Z"/>
-                <path fill="#dc974a" d="M42 124H51L50 135H44Z"/>
-                <path stroke="#503244" stroke-width="2" d="M41 125H59M43 134H57"/>
-                <use href="#envelope" fill="#fff4cf"/>
-                <path fill="currentColor" d="M50 2C8 3 -6 38 17 77Q30 95 43 110C12 62 9 19 50 2ZM50 2C26 7 22 47 46 112H54C78 47 74 7 50 2ZM50 2C92 3 106 38 83 77Q70 95 57 110C88 62 91 19 50 2Z"/>
-                <path d="M50 3C38 11 36 52 49 110M50 3C62 11 64 52 51 110" fill="none" stroke="#652124" stroke-opacity=".2"/>
-                <path fill="currentColor" d="M27 91Q50 96 73 91L65 101Q50 105 35 101Z"/>
-                <use href="#envelope" fill="url(#silk)"/>
-                <path fill="#633949" d="M40 107Q50 110 60 107L57 113H43Z"/>
-                <path class="burner" fill="#ffdf7a" d="M50 122Q42 115 50 105Q57 117 50 122Z"/>
-              </g>
-            </defs>
-            <use href="#flight"/>
-          </svg>
-        </div>
-        <div class="aerostat far"><svg viewBox="0 0 100 139"><use href="#flight"/></svg></div>
-        <div class="butterfly">
-          <svg viewBox="0 0 60 50">
-            <defs>
-              <g id="wing">
-                <path d="M30 25Q26 7 5 4C-2 5 5 22 14 26C5 31 12 48 22 42Q28 39 30 25Z" fill="#3b2934"/>
-                <path d="M28 25Q20 10 8 9Q10 23 28 25M27 28Q12 22 14 35Q21 46 27 28" fill="currentColor"/>
-                <path stroke="#5c2937" stroke-width="1" d="M28 26L12 15M28 26L16 32"/>
-                <g fill="#fff6db"><circle cx="6" cy="8" r="1.4"/><circle cx="8" cy="16" r="1.25"/><circle cx="13" cy="22" r="1.3"/><circle cx="16" cy="40" r="1.4"/></g>
-              </g>
-              <g id="monarch">
-                <use href="#wing"/><use href="#wing" transform="translate(60 0) scale(-1 1)"/>
-                <path d="M30 36V19M30 20L25 13M30 20L35 13" stroke="#281e29" stroke-width="2.3" stroke-linecap="round"/>
-              </g>
-            </defs>
-            <use href="#monarch"/>
-          </svg>
-        </div>
-        <div class="butterfly second"><svg viewBox="0 0 60 50"><use href="#monarch"/></svg></div>
         <div class="flock">
           <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
           <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
@@ -865,11 +711,10 @@ body[data-theme=ember][data-mode=day] #surface #clock .date i{color:#331f1c}
         </div>
       </div>
       <div class="starlight">
-        <div class="aurora-veil"></div><div class="northern-glow"></div>
+        <div class="northern-glow"></div>
         <div class="stars"></div><div class="stars faint"></div>
-        <div class="meteor"></div><div class="meteor trail"></div>
+        <div class="meteor"></div>
       </div>
-      <div class="motes"></div>
     </div>
   </div>
   <header>
@@ -1274,7 +1119,6 @@ for(let n=0;n<=30;n++){
  const x=100-93*cs,y=98-93*sn;
  const node=document.createElementNS('http://www.w3.org/2000/svg','line');
  for(const [key,value] of Object.entries({x1:x,y1:y,x2:x+cs*10,y2:y+sn*10,stroke:'currentColor','stroke-width':4,'stroke-linecap':'round',opacity:n<=10?1:.21}))node.setAttribute(key,value);
- node.style.setProperty('--index',n);
  $('.ticks').append(node);
  if(n===10)for(const radius of [9,3.6]){
    const dot=document.createElementNS(node.namespaceURI,'circle');
@@ -1284,50 +1128,15 @@ for(let n=0;n<=30;n++){
 }
 
 
-// Animate the actual distance between layouts. The widgets stay in the
-// normal drag coordinate system and can be picked up mid-transition.
-const travelAnimations=new WeakMap();
-function widgetOrigins(){
- if(motion.matches||$('#welcome')||scrollY>innerHeight*.45||!surface.animate)return null;
- return widgets.map(card=>card.getBoundingClientRect());
-}
-function settleWidgets(origins){
- if(!origins)return;
- const targets=widgets.map(card=>{
-   travelAnimations.get(card)?.cancel();
-   return card.getBoundingClientRect();
- });
- widgets.forEach((card,i)=>{
-   const a=origins[i],b=targets[i];
-   if(!a.width||!b.width)return;
-   const dx=a.left-b.left+(a.width-b.width)/2;
-   const dy=a.top-b.top+(a.height-b.height)/2;
-   const from='translate('+dx+'px,'+dy+'px) scale('+a.width/b.width+')';
-   const travel=card.animate([{transform:from},{transform:'none'}],
-    {duration:575,delay:i*42,easing:'cubic-bezier(.2,.8,.23,1)',fill:'backwards'});
-   travelAnimations.set(card,travel);
- });
-}
-for(const card of widgets)card.addEventListener('pointerdown',()=>{
- const travel=travelAnimations.get(card);
- if(!travel||travel.playState==='finished')return;
- const rect=card.getBoundingClientRect(), bounds=surface.getBoundingClientRect();
- travel.cancel();
- if(!$('#lock').checked)place(card,rect.left-bounds.left,rect.top-bounds.top);
-},{capture:true});
-
 $('.reset').onclick=()=>{
- const origins=widgetOrigins();
  priorLayout=null;positions.clear();widgets.forEach(w=>w.removeAttribute('style'));
  toggles.forEach(b=>b.checked=true);$('#lock').checked=false;
- desk.classList.remove('locked','used');concealed=false;syncWidgets();settleWidgets(origins);announce('Layout restored');
+ desk.classList.remove('locked','used');concealed=false;syncWidgets();announce('Layout restored');
 };
 function playground(on){
- const origins=widgetOrigins();
  if(!on&&priorLayout){toggles.forEach((b,i)=>b.checked=priorLayout[i]);positions.clear();widgets.forEach(w=>w.removeAttribute('style'));priorLayout=null}
  closeMenus();window.scrollTo({top:0,behavior:'instant'});
  document.body.classList.toggle('playing',on);concealed=false;syncWidgets();
- settleWidgets(origins);
  (on?$('.closePlay'):$('#try')).focus({preventScroll:true});
 }
 $('#try').onclick=()=>playground(true);
@@ -1484,7 +1293,7 @@ function paintLandscape(){
  landscape.style.setProperty('--haze',(shade+.45*water).toFixed(4));
  landscape.style.transform=offset||focus?'translate3d(0,'+offset+'px,0) scale('+(1+.055*focus).toFixed(5)+')':'none';
  if(soft.isConnected)soft.style.opacity=focus.toFixed(4);
- const strength=Math.max(1-blend(away*1.45),.9*blend((water-.52)/.48));
+ const strength=1-blend(away*1.45);
  landscape.style.setProperty('--sky-opacity',strength.toFixed(3));
  if(skyHidden!==(strength===0)){skyHidden=strength===0;pauseSky()}
 }
@@ -1616,64 +1425,6 @@ const dialog=$('dialog');
 all('[data-download]').forEach(btn=>btn.onclick=()=>{closeMenus();dialog.showModal()});
 $('.dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-
-// A small, fixed number of drifting seeds in daylight and fireflies at dusk.
-// Negative delays populate the meadow as soon as the scene opens.
-const motes=$('.motes');
-for(let i=0;i<22;i++){
- const seed=document.createElement('span');
- seed.style.left=((i*37+2)%101)+'%';
- seed.style.top=(76+(i*17)%30)+'%';
- seed.style.setProperty('--start',-(i*2.74%9)+'s');
- seed.style.setProperty('--size',3+(i*7)%5+'px');
- seed.style.setProperty('--span',5.2+(i*1.46)%5+'s');
- motes.append(seed);
-}
-
-// Keep the layout readable before and after each entrance and when JS motion is unavailable.
-function flourish(node,frames,duration=490,delay=0){
- if(motion.matches||!node?.animate)return;
- node.animate(frames,{duration,delay,easing:'cubic-bezier(.2,.77,.23,1)',fill:'backwards'});
-}
-function welcomeSection(node){
- const illustration=node.matches('.studio-art,.compare');
- const stagger=node.matches('.questions details')?Array.from(node.parentElement.children).indexOf(node)*46:0;
- flourish(node,[
-  {opacity:.12,transform:illustration?'translateY(45px) scale(.935)':'translateY(24px)'},
-  {opacity:1,transform:'translateY(0) scale(1)'}
- ],illustration?840:620,stagger);
-}
-if('IntersectionObserver' in window){
- const presented=new WeakSet();
- const enters=new IntersectionObserver(entries=>{
-   for(const entry of entries){
-     const node=entry.target;
-     node.classList.toggle('in-view',entry.isIntersecting);
-     if(!entry.isIntersecting||presented.has(node))continue;
-     presented.add(node);
-     welcomeSection(node);
-   }
- },{threshold:.05,rootMargin:'0px 0px -4%'});
- all('.studio-intro,.studio-art,.feature-intro,.compare,.scene-tools,.faq-title,.questions details').forEach(node=>enters.observe(node));
-}
-function popIn(node){
- flourish(node,[{transform:'scale(.94)'},{transform:'scale(1.025)',offset:.52},{transform:'scale(1)'}],420);
-}
-for(const widget of widgets)widget.addEventListener('lostpointercapture',()=>popIn(widget));
-$('.statsNext').addEventListener('click',()=>popIn($('#stats')));
-$('.start').addEventListener('click',()=>popIn($('.timerline')));
-$('#ampm').addEventListener('click',()=>popIn($('.clockrow')));
-all('[data-pick],[data-mode-select]').forEach(button=>button.addEventListener('click',()=>{
- const cards=button.closest('.themeBar')?all('.pair'):widgets;
- cards.forEach((card,i)=>flourish(card,[{transform:'translateY(0)'},{transform:'translateY(-7px)',offset:.4},{transform:'translateY(0)'}],440,i*50));
-}));
-$('.cat').addEventListener('click',()=>{
- if(motion.matches)return;
- for(const [i,heart] of all('.cat span').entries()){
-  flourish(heart,[{opacity:1,transform:'translate(0,0) scale(.6)'},{opacity:0,transform:'translate('+(i-1)*1.6+'em,-3.4em) scale(1.55)'}],1100,85*i);
- }
-});
-
 graph();showTime();tick();
 setInterval(tick,1000);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{

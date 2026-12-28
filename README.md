@@ -6,7 +6,7 @@ A browser-based preview of WidgetKing for Windows and macOS. Move the clock, try
 
 ## Animated wallpapers
 
-Hot-air balloons and birds drift above the alpine and sunset scenes. Look for butterflies in the meadow, fireflies at dusk and shooting stars under the northern lights. Widgets glide into place when you enter the playground or reset the layout.
+The alpine and sunset scenes have drifting clouds and gliding birds. Northern lights adds a moving glow, twinkling stars and an occasional shooting star.
 
 Select **Customize widgets → Animate wallpaper** to turn motion on or off. The page remembers your choice when local storage is available. It respects reduced motion, defaults to still backgrounds with Data Saver and pauses the sky when the tab or the hero is hidden.
 

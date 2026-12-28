@@ -1,8 +1,14 @@
 # WidgetKing Website
 
-[Open the live website](https://widgetking-desktop-studio.reflectivebroth16384.chatgpt.site/)
+[Previously published website](https://widgetking-desktop-studio.reflectivebroth16384.chatgpt.site/)
 
 A browser-based preview of WidgetKing for Windows and macOS. Move the clock, try the stopwatch and focus timer, or compare five colour themes across three wallpapers. The system monitor uses sample readings.
+
+## Animated wallpapers
+
+Open the latest version locally to see the animated sky. The alpine and sunset scenes have drifting clouds and gliding birds. Northern lights adds a moving glow, twinkling stars and an occasional shooting star.
+
+Select **Customize widgets → Animate wallpaper** to turn motion on or off. The page remembers your choice when local storage is available. It respects reduced motion, defaults to still backgrounds with Data Saver and pauses the sky when the tab or the hero is hidden.
 
 ## Run locally
 

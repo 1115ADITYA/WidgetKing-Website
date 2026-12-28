@@ -16,7 +16,37 @@
 <div id="welcome" role="status" aria-label="Loading WidgetKing"><div class="welcome-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 6.5a1 1 0 0 1 1.6-.9l4.7 3.7 3.8-6.5a1 1 0 0 1 1.8 0l3.8 6.5 4.7-3.7a1 1 0 0 1 1.6.9L20 17H4zM5 19h14a1.3 1.3 0 1 1 0 2.6H5A1.3 1.3 0 0 1 5 19Z"/></svg>WidgetKing</div><div class="loading-rail"><span class="loading-line"></span></div></div></div>
 <main>
 <section id="desktop" class="desktop" data-scene="alpine" aria-label="Interactive desktop preview">
-  <div class="backdrop" aria-hidden="true"><div class="wall alpine"></div><div class="wall coast"></div><div class="wall aurora"></div></div>
+  <div class="backdrop" aria-hidden="true"><div class="wall alpine"></div><div class="wall coast"></div><div class="wall aurora"></div>
+    <div class="sky">
+      <div class="daylight">
+        <svg class="wisp west" viewBox="0 0 420 80" fill="currentColor">
+          <defs>
+            <linearGradient id="vapour" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </linearGradient>
+            <g id="cloudBank" fill="url(#vapour)">
+              <path d="M4 61Q39 55 74 55Q83 45 104 47Q109 39 122 39Q126 28 143 31Q156 17 177 24Q203 23 209 34Q225 31 236 42Q253 37 263 46Q285 44 293 51Q347 51 399 58L325 62L184 71Z"/>
+              <path opacity=".6" d="M52 62Q92 53 133 56Q159 44 192 48Q213 39 232 50Q255 47 274 55Q338 54 417 60L304 64L112 76Z"/>
+              <path opacity=".54" d="M1 46L67 43L91 45L36 48ZM249 37L301 34L340 36L330 37ZM115 24L143 20L128 24Z"/>
+            </g>
+          </defs>
+          <use href="#cloudBank"/>
+        </svg>
+        <svg class="wisp east" viewBox="0 0 420 80"><use href="#cloudBank"/></svg>
+        <div class="flock">
+          <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
+          <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
+          <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
+          <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
+        </div>
+      </div>
+      <div class="starlight">
+        <div class="northern-glow"></div>
+        <div class="stars"></div><div class="stars faint"></div>
+        <div class="meteor"></div>
+      </div>
+    </div>
+  </div>
   <header>
     <a class="brand" href="#desktop"><i data-icon="crown"></i>WidgetKing</a>
     <nav><a href="#widgets">Widgets</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
@@ -79,6 +109,7 @@
       <label>System monitor<input type="checkbox" data-widget="stats" checked></label>
       <label>Stopwatch &amp; timer<input type="checkbox" data-widget="focus" checked></label>
       <hr><label>Dark mode<input type="checkbox" id="light"></label>
+      <label>Animate wallpaper<input type="checkbox" id="skyMotion" checked></label>
       <label>Lock positions<input type="checkbox" id="lock"></label>
     </div>
   </div>

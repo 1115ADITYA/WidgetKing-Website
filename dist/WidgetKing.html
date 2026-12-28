@@ -595,6 +595,90 @@ body[data-theme=ember][data-mode=day] #surface #clock .date i{color:#331f1c}
  body button:disabled{cursor:not-allowed}
 }
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.cursor-ring,.cursor-pulse{display:none}}
+
+
+/* The sky sits above both versions of the scenery, below the controls. */
+.sky,.daylight,.starlight{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky{display:none;opacity:var(--sky-opacity,1)}
+.sky-enabled .sky{display:block}
+.daylight{color:#fffbee;--bird:#183d61}
+[data-scene=coast] .daylight{color:#ffd5ae;--bird:#462639}
+.starlight,[data-scene=aurora] .daylight{display:none}
+[data-scene=aurora] .starlight{display:block}
+.wisp{position:absolute;width:clamp(260px,34vw,800px);height:auto;opacity:.38}
+.west{top:24%;left:-10%;animation:west-wind 24s ease-in-out -6s infinite alternate}
+.east{top:34%;right:-11%;animation:east-wind 31s ease-in-out -21s infinite alternate}
+@keyframes west-wind{to{transform:translate3d(52%,7%,0);opacity:.19}}
+@keyframes east-wind{from{transform:translate3d(-45%,0,0) scaleX(-1);opacity:.24}to{transform:translate3d(12%,-10%,0) scaleX(-1);opacity:.48}}
+.flock{position:absolute;right:100%;top:35%;width:clamp(95px,10vw,185px);height:3.7%;fill:var(--bird);animation:crossing 32s linear -7.5s infinite}
+.flock svg{position:absolute;overflow:visible;width:14%;height:auto;left:0;top:42%;transform-origin:50% 75%;animation:glide 3.3s ease-in-out infinite}
+.flock svg:nth-child(2){width:10%;left:31%;top:0;animation-delay:-1.4s}
+.flock svg:nth-child(3){width:12%;left:54%;top:75%;animation-delay:-.38s}
+.flock svg:nth-child(4){width:17%;left:82%;top:19%;animation-delay:-2.7s}
+@keyframes crossing{
+ 0%{transform:translate3d(0,0,0);opacity:.48}
+ 22%{transform:translate3d(calc(22vw + 22%),55%,0);opacity:.76}
+ 39%{transform:translate3d(calc(39vw + 39%),295%,0);opacity:.48}
+ 61%{transform:translate3d(calc(61vw + 61%),325%,0);opacity:.64}
+ 80%{transform:translate3d(calc(80vw + 80%),45%,0);opacity:.73}
+ 100%{transform:translate3d(calc(100vw + 100%),-90%,0);opacity:.38}
+}
+@keyframes glide{
+ 0%,55%,82%,100%{transform:rotate(-8deg) scaleY(.85)}
+ 15%,41%{transform:rotate(5deg) scaleY(-.55)}
+ 28%,72%{transform:rotate(9deg) scaleY(1)}
+ 89%{transform:rotate(-4deg) scaleY(.42)}
+}
+.northern-glow{position:absolute;top:8%;left:3%;width:96%;height:37%;
+ background:radial-gradient(ellipse 54% 26% at 62% 51%,#62ffca80,transparent),radial-gradient(ellipse 30% 42% at 30% 40%,#6fb6ff54,transparent);
+ animation:polar 8s ease-in-out -3s infinite alternate}
+@keyframes polar{from{transform:translate3d(-8%,15%,0) rotate(-11deg);opacity:.2}to{transform:translate3d(10%,-10%,0) rotate(-18deg);opacity:.76}}
+.stars{position:absolute;top:4%;left:2%;width:2px;height:2px;border-radius:50%;background:white;
+ box-shadow:7vw 14vh 1px #fff,19vw 23vh 2px #c7eaff,27vw 9vh 1px #fff,33vw 5vh 1px #dcf6ff,49vw 18vh 1px #fff,65vw 7vh 1px white,75vw 22vh 2px white,88vw 11vh 1px #fff,93vw 5vh 2px white;
+ animation:twinkle 3.2s ease-in-out infinite alternate}
+.stars.faint{top:12%;left:7%;width:1.5px;height:1.5px;animation-duration:2.4s;animation-delay:-2.1s}
+@keyframes twinkle{from{opacity:.13}to{opacity:1}}
+.meteor{position:absolute;width:clamp(56px,7vw,108px);height:1.5px;top:10%;left:91%;border-radius:100%;opacity:0;background:linear-gradient(90deg,white,transparent);animation:shoot 16s linear -14s infinite}
+@keyframes shoot{
+ 0%{transform:translate3d(0,0,0) rotate(-32deg);opacity:0}
+ 1.6%{opacity:.96}
+ 6%,100%{transform:translate3d(-26vmax,16.25vmax,0) rotate(-32deg);opacity:0}
+}
+.sky-paused .sky *{animation-play-state:paused!important}
+@media(max-width:760px){
+ .west{top:18%;left:-39%}.east{top:32%;right:-37%}
+ .flock{top:43%;height:1.45%;animation-duration:23s;animation-delay:-6s}
+ .flock svg:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .sky-enabled .sky{display:none}
+}
+@supports not (height:100dvh){
+ .desktop,.playing .desktop{height:100vh}
+ .paletteMenu,.panel,.timerMenu{max-height:calc(100vh - 115px)}
+}
+@media(max-width:360px){
+ .actions button{padding-inline:8px;font-size:.81rem;gap:5px}
+ .intro{padding-inline:8px}
+ .top{padding-inline:10px}
+ .menu{margin-left:3px}
+ .playTop .secondary{gap:4px}
+}
+@media(max-width:340px){
+ .actions button i,.playTop .secondary i{display:none}
+ .intro h1{font-size:2.7rem}
+ .brand{font-size:1rem}
+ .top i{display:none}
+ .dock{gap:1px;padding-inline:9px}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .playing #surface{--unit:min(1.45vw,3vh);top:18%;height:58%}
+ .playing .playTop{height:15vh}
+ .playing .playTop .secondary{height:min(38px,12vh)}
+ .playing .dock{padding-block:3px;bottom:2%}
+ .playing .dock button{max-height:34px}
+ .playing .backdrop .wall{background-size:cover}
+}
 </style>
 
 </head>
@@ -602,7 +686,37 @@ body[data-theme=ember][data-mode=day] #surface #clock .date i{color:#331f1c}
 <div id="welcome" role="status" aria-label="Loading WidgetKing"><div class="welcome-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 6.5a1 1 0 0 1 1.6-.9l4.7 3.7 3.8-6.5a1 1 0 0 1 1.8 0l3.8 6.5 4.7-3.7a1 1 0 0 1 1.6.9L20 17H4zM5 19h14a1.3 1.3 0 1 1 0 2.6H5A1.3 1.3 0 0 1 5 19Z"/></svg>WidgetKing</div><div class="loading-rail"><span class="loading-line"></span></div></div></div>
 <main>
 <section id="desktop" class="desktop" data-scene="alpine" aria-label="Interactive desktop preview">
-  <div class="backdrop" aria-hidden="true"><div class="wall alpine"></div><div class="wall coast"></div><div class="wall aurora"></div></div>
+  <div class="backdrop" aria-hidden="true"><div class="wall alpine"></div><div class="wall coast"></div><div class="wall aurora"></div>
+    <div class="sky">
+      <div class="daylight">
+        <svg class="wisp west" viewBox="0 0 420 80" fill="currentColor">
+          <defs>
+            <linearGradient id="vapour" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </linearGradient>
+            <g id="cloudBank" fill="url(#vapour)">
+              <path d="M4 61Q39 55 74 55Q83 45 104 47Q109 39 122 39Q126 28 143 31Q156 17 177 24Q203 23 209 34Q225 31 236 42Q253 37 263 46Q285 44 293 51Q347 51 399 58L325 62L184 71Z"/>
+              <path opacity=".6" d="M52 62Q92 53 133 56Q159 44 192 48Q213 39 232 50Q255 47 274 55Q338 54 417 60L304 64L112 76Z"/>
+              <path opacity=".54" d="M1 46L67 43L91 45L36 48ZM249 37L301 34L340 36L330 37ZM115 24L143 20L128 24Z"/>
+            </g>
+          </defs>
+          <use href="#cloudBank"/>
+        </svg>
+        <svg class="wisp east" viewBox="0 0 420 80"><use href="#cloudBank"/></svg>
+        <div class="flock">
+          <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
+          <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
+          <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
+          <svg viewBox="0 0 26 14"><path d="M0 2Q8 1 13 8Q18 2 26 3Q18 4 13 12Q9 5 0 2"/></svg>
+        </div>
+      </div>
+      <div class="starlight">
+        <div class="northern-glow"></div>
+        <div class="stars"></div><div class="stars faint"></div>
+        <div class="meteor"></div>
+      </div>
+    </div>
+  </div>
   <header>
     <a class="brand" href="#desktop"><i data-icon="crown"></i>WidgetKing</a>
     <nav><a href="#widgets">Widgets</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
@@ -665,6 +779,7 @@ body[data-theme=ember][data-mode=day] #surface #clock .date i{color:#331f1c}
       <label>System monitor<input type="checkbox" data-widget="stats" checked></label>
       <label>Stopwatch &amp; timer<input type="checkbox" data-widget="focus" checked></label>
       <hr><label>Dark mode<input type="checkbox" id="light"></label>
+      <label>Animate wallpaper<input type="checkbox" id="skyMotion" checked></label>
       <label>Lock positions<input type="checkbox" id="lock"></label>
     </div>
   </div>
@@ -839,7 +954,7 @@ function graph(){
  const path=samples.map((n,i)=>(i?'L':'M')+(112*i/(samples.length-1)).toFixed(2)+' '+(34-n*.61)).join(' ');
  $('.line').setAttribute('d',path);
  $('.area').setAttribute('d',path+'L112 33H0Z');
- $('#usage').textContent=samples.at(-1)+'%';
+ $('#usage').textContent=samples[samples.length-1]+'%';
 }
 // The stopwatch and countdown keep separate elapsed times.
 let duration=25,remaining=1500,finish=0,watch=true,startedAt=0,elapsed=0,watchFrame=0;
@@ -936,7 +1051,8 @@ function place(w,x,y){
 function restorePositions(){
  for(const [w,[x,y]] of positions)if(!w.hidden)place(w,x*(surface.clientWidth-w.offsetWidth),y*(surface.clientHeight-w.offsetHeight));
 }
-new ResizeObserver(restorePositions).observe(surface);
+if(window.ResizeObserver)new ResizeObserver(restorePositions).observe(surface);
+else window.addEventListener('resize',restorePositions);
 widgets.forEach(w=>{
  let drag;
  w.onpointerdown=e=>{
@@ -1078,7 +1194,7 @@ all('[data-tab]').forEach(btn=>btn.onclick=()=>{
  $('#openWidget span').textContent=title;
  $('.widget-copy').textContent=copy;
  mirror();
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#mirror').animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
+ if($('#mirror').animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#mirror').animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
 });
 let petTimer;
 $('.cat').onclick=()=>{
@@ -1108,10 +1224,54 @@ document.addEventListener('keydown',e=>{
 // instead of re-running a different large blur on every wheel tick.
 const landscape=$('.backdrop');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+// Use one sky across both scenery layers. Only animate the visible scene.
+const skySwitch=$('#skyMotion');
+const reducedData=matchMedia('(prefers-reduced-data: reduce)');
+function watchMedia(query,handler){
+ if(query.addEventListener)query.addEventListener('change',handler);
+ else if(query.addListener)query.addListener(handler);
+}
+let animateSky=!navigator.connection?.saveData&&!reducedData.matches;
+try{
+ const pref=localStorage.getItem('widgetking.sky');
+ if(pref!==null)animateSky=pref==='on';
+}catch{}
+function syncSky(){
+ const enabled=animateSky&&!motion.matches;
+ skySwitch.checked=enabled;
+ skySwitch.disabled=motion.matches;
+ skySwitch.parentElement.title=motion.matches?'Disabled by your device’s reduced motion preference':'';
+ landscape.classList.toggle('sky-enabled',enabled);
+}
+function pauseSky(){
+ landscape.classList.toggle('sky-paused',document.hidden||skyHidden);
+}
+let skyHidden=false;
+skySwitch.onchange=()=>{
+ animateSky=skySwitch.checked;
+ try{localStorage.setItem('widgetking.sky',animateSky?'on':'off')}catch{}
+ syncSky();
+};
+watchMedia(motion,syncSky);
+document.addEventListener('visibilitychange',pauseSky);
+syncSky();
+pauseSky();
+
+// Keep the small-screen compositing budget for the sky and touch scrolling.
+const lightScene=matchMedia('(max-width:760px), (max-height:540px)');
 const soft=document.createElement('div');
 soft.className='soft-focus';
-soft.append(...Array.from(landscape.children,element=>element.cloneNode(false)));
-landscape.append(soft);
+function syncFocusLayer(){
+ if(lightScene.matches||motion.matches||navigator.connection?.saveData||navigator.deviceMemory<=2){
+   soft.remove();
+ }else if(!soft.isConnected){
+   if(!soft.childElementCount)soft.append(...all('.backdrop > .wall').map(element=>element.cloneNode(false)));
+   landscape.insertBefore(soft,$('.sky'));
+ }
+}
+watchMedia(lightScene,()=>{syncFocusLayer();previousScene='';measureLandscape()});
+watchMedia(motion,syncFocusLayer);
+syncFocusLayer();
 let geometry,sceneFrame=0,previousScene='';
 function blend(x){
  const t=Math.min(1,Math.max(0,x));
@@ -1132,7 +1292,10 @@ function paintLandscape(){
  landscape.style.setProperty('--water',water.toFixed(4));
  landscape.style.setProperty('--haze',(shade+.45*water).toFixed(4));
  landscape.style.transform=offset||focus?'translate3d(0,'+offset+'px,0) scale('+(1+.055*focus).toFixed(5)+')':'none';
- soft.style.opacity=focus.toFixed(4);
+ if(soft.isConnected)soft.style.opacity=focus.toFixed(4);
+ const strength=1-blend(away*1.45);
+ landscape.style.setProperty('--sky-opacity',strength.toFixed(3));
+ if(skyHidden!==(strength===0)){skyHidden=strength===0;pauseSky()}
 }
 function measureLandscape(){
  const height=Math.max(innerHeight,desk.offsetHeight);
@@ -1193,10 +1356,12 @@ window.addEventListener('scroll',()=>{
  if(!wheelFrame&&!sceneFrame)sceneFrame=requestAnimationFrame(paintLandscape);
 },{passive:true});
 window.addEventListener('resize',measureLandscape);
-motion.addEventListener('change',()=>{cancelWheel();measureLandscape()});
-const pageSize=new ResizeObserver(measureLandscape);
-pageSize.observe(desk);
-pageSize.observe($('.below'));
+watchMedia(motion,()=>{cancelWheel();previousScene='';measureLandscape()});
+if(window.ResizeObserver){
+ const pageSize=new ResizeObserver(measureLandscape);
+ pageSize.observe(desk);
+ pageSize.observe($('.below'));
+}else document.addEventListener('toggle',measureLandscape,true);
 measureLandscape();
 
 // The OS draws the cursor at the true pointer location. Only its feedback
@@ -1234,7 +1399,7 @@ function pointerMove(e){
 }
 document.addEventListener('pointermove',pointerMove,{passive:true});
 document.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='mouse'||e.button!==0||motion.matches||!mouse.matches||$('dialog').open)return;
+ if(!ring.animate||e.pointerType!=='mouse'||e.button!==0||motion.matches||!mouse.matches||$('dialog').open)return;
  const pulse=document.createElement('div');
  pulse.className='cursor-pulse';
  pulse.style.left=e.clientX+'px';pulse.style.top=e.clientY+'px';
@@ -1248,8 +1413,8 @@ document.addEventListener('pointerup',()=>ring.classList.remove('held'));
 for(const event of ['pointerleave','pointercancel','visibilitychange','keydown'])document.addEventListener(event,clearRing);
 window.addEventListener('blur',clearRing);
 window.addEventListener('scroll',clearRing,{passive:true});
-motion.addEventListener('change',clearRing);
-mouse.addEventListener('change',clearRing);
+watchMedia(motion,clearRing);
+watchMedia(mouse,clearRing);
 
 $('#openWidget').onclick=()=>{
  priorLayout=toggles.map(b=>b.checked); toggles.forEach(b=>b.checked=b.dataset.widget===activeTab);playground(true);

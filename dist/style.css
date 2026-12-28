@@ -584,3 +584,87 @@ body[data-theme=ember][data-mode=day] #surface #clock .date i{color:#331f1c}
  body button:disabled{cursor:not-allowed}
 }
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.cursor-ring,.cursor-pulse{display:none}}
+
+
+/* The sky sits above both versions of the scenery, below the controls. */
+.sky,.daylight,.starlight{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky{display:none;opacity:var(--sky-opacity,1)}
+.sky-enabled .sky{display:block}
+.daylight{color:#fffbee;--bird:#183d61}
+[data-scene=coast] .daylight{color:#ffd5ae;--bird:#462639}
+.starlight,[data-scene=aurora] .daylight{display:none}
+[data-scene=aurora] .starlight{display:block}
+.wisp{position:absolute;width:clamp(260px,34vw,800px);height:auto;opacity:.38}
+.west{top:24%;left:-10%;animation:west-wind 24s ease-in-out -6s infinite alternate}
+.east{top:34%;right:-11%;animation:east-wind 31s ease-in-out -21s infinite alternate}
+@keyframes west-wind{to{transform:translate3d(52%,7%,0);opacity:.19}}
+@keyframes east-wind{from{transform:translate3d(-45%,0,0) scaleX(-1);opacity:.24}to{transform:translate3d(12%,-10%,0) scaleX(-1);opacity:.48}}
+.flock{position:absolute;right:100%;top:35%;width:clamp(95px,10vw,185px);height:3.7%;fill:var(--bird);animation:crossing 32s linear -7.5s infinite}
+.flock svg{position:absolute;overflow:visible;width:14%;height:auto;left:0;top:42%;transform-origin:50% 75%;animation:glide 3.3s ease-in-out infinite}
+.flock svg:nth-child(2){width:10%;left:31%;top:0;animation-delay:-1.4s}
+.flock svg:nth-child(3){width:12%;left:54%;top:75%;animation-delay:-.38s}
+.flock svg:nth-child(4){width:17%;left:82%;top:19%;animation-delay:-2.7s}
+@keyframes crossing{
+ 0%{transform:translate3d(0,0,0);opacity:.48}
+ 22%{transform:translate3d(calc(22vw + 22%),55%,0);opacity:.76}
+ 39%{transform:translate3d(calc(39vw + 39%),295%,0);opacity:.48}
+ 61%{transform:translate3d(calc(61vw + 61%),325%,0);opacity:.64}
+ 80%{transform:translate3d(calc(80vw + 80%),45%,0);opacity:.73}
+ 100%{transform:translate3d(calc(100vw + 100%),-90%,0);opacity:.38}
+}
+@keyframes glide{
+ 0%,55%,82%,100%{transform:rotate(-8deg) scaleY(.85)}
+ 15%,41%{transform:rotate(5deg) scaleY(-.55)}
+ 28%,72%{transform:rotate(9deg) scaleY(1)}
+ 89%{transform:rotate(-4deg) scaleY(.42)}
+}
+.northern-glow{position:absolute;top:8%;left:3%;width:96%;height:37%;
+ background:radial-gradient(ellipse 54% 26% at 62% 51%,#62ffca80,transparent),radial-gradient(ellipse 30% 42% at 30% 40%,#6fb6ff54,transparent);
+ animation:polar 8s ease-in-out -3s infinite alternate}
+@keyframes polar{from{transform:translate3d(-8%,15%,0) rotate(-11deg);opacity:.2}to{transform:translate3d(10%,-10%,0) rotate(-18deg);opacity:.76}}
+.stars{position:absolute;top:4%;left:2%;width:2px;height:2px;border-radius:50%;background:white;
+ box-shadow:7vw 14vh 1px #fff,19vw 23vh 2px #c7eaff,27vw 9vh 1px #fff,33vw 5vh 1px #dcf6ff,49vw 18vh 1px #fff,65vw 7vh 1px white,75vw 22vh 2px white,88vw 11vh 1px #fff,93vw 5vh 2px white;
+ animation:twinkle 3.2s ease-in-out infinite alternate}
+.stars.faint{top:12%;left:7%;width:1.5px;height:1.5px;animation-duration:2.4s;animation-delay:-2.1s}
+@keyframes twinkle{from{opacity:.13}to{opacity:1}}
+.meteor{position:absolute;width:clamp(56px,7vw,108px);height:1.5px;top:10%;left:91%;border-radius:100%;opacity:0;background:linear-gradient(90deg,white,transparent);animation:shoot 16s linear -14s infinite}
+@keyframes shoot{
+ 0%{transform:translate3d(0,0,0) rotate(-32deg);opacity:0}
+ 1.6%{opacity:.96}
+ 6%,100%{transform:translate3d(-26vmax,16.25vmax,0) rotate(-32deg);opacity:0}
+}
+.sky-paused .sky *{animation-play-state:paused!important}
+@media(max-width:760px){
+ .west{top:18%;left:-39%}.east{top:32%;right:-37%}
+ .flock{top:43%;height:1.45%;animation-duration:23s;animation-delay:-6s}
+ .flock svg:nth-child(3){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .sky-enabled .sky{display:none}
+}
+@supports not (height:100dvh){
+ .desktop,.playing .desktop{height:100vh}
+ .paletteMenu,.panel,.timerMenu{max-height:calc(100vh - 115px)}
+}
+@media(max-width:360px){
+ .actions button{padding-inline:8px;font-size:.81rem;gap:5px}
+ .intro{padding-inline:8px}
+ .top{padding-inline:10px}
+ .menu{margin-left:3px}
+ .playTop .secondary{gap:4px}
+}
+@media(max-width:340px){
+ .actions button i,.playTop .secondary i{display:none}
+ .intro h1{font-size:2.7rem}
+ .brand{font-size:1rem}
+ .top i{display:none}
+ .dock{gap:1px;padding-inline:9px}
+}
+@media(max-height:580px) and (orientation:landscape){
+ .playing #surface{--unit:min(1.45vw,3vh);top:18%;height:58%}
+ .playing .playTop{height:15vh}
+ .playing .playTop .secondary{height:min(38px,12vh)}
+ .playing .dock{padding-block:3px;bottom:2%}
+ .playing .dock button{max-height:34px}
+ .playing .backdrop .wall{background-size:cover}
+}

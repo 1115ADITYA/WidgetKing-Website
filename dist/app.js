@@ -87,7 +87,7 @@ function graph(){
  const path=samples.map((n,i)=>(i?'L':'M')+(112*i/(samples.length-1)).toFixed(2)+' '+(34-n*.61)).join(' ');
  $('.line').setAttribute('d',path);
  $('.area').setAttribute('d',path+'L112 33H0Z');
- $('#usage').textContent=samples.at(-1)+'%';
+ $('#usage').textContent=samples[samples.length-1]+'%';
 }
 // The stopwatch and countdown keep separate elapsed times.
 let duration=25,remaining=1500,finish=0,watch=true,startedAt=0,elapsed=0,watchFrame=0;
@@ -184,7 +184,8 @@ function place(w,x,y){
 function restorePositions(){
  for(const [w,[x,y]] of positions)if(!w.hidden)place(w,x*(surface.clientWidth-w.offsetWidth),y*(surface.clientHeight-w.offsetHeight));
 }
-new ResizeObserver(restorePositions).observe(surface);
+if(window.ResizeObserver)new ResizeObserver(restorePositions).observe(surface);
+else window.addEventListener('resize',restorePositions);
 widgets.forEach(w=>{
  let drag;
  w.onpointerdown=e=>{
@@ -326,7 +327,7 @@ all('[data-tab]').forEach(btn=>btn.onclick=()=>{
  $('#openWidget span').textContent=title;
  $('.widget-copy').textContent=copy;
  mirror();
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#mirror').animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
+ if($('#mirror').animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('#mirror').animate([{opacity:.25,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
 });
 let petTimer;
 $('.cat').onclick=()=>{
@@ -356,10 +357,54 @@ document.addEventListener('keydown',e=>{
 // instead of re-running a different large blur on every wheel tick.
 const landscape=$('.backdrop');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+// Use one sky across both scenery layers. Only animate the visible scene.
+const skySwitch=$('#skyMotion');
+const reducedData=matchMedia('(prefers-reduced-data: reduce)');
+function watchMedia(query,handler){
+ if(query.addEventListener)query.addEventListener('change',handler);
+ else if(query.addListener)query.addListener(handler);
+}
+let animateSky=!navigator.connection?.saveData&&!reducedData.matches;
+try{
+ const pref=localStorage.getItem('widgetking.sky');
+ if(pref!==null)animateSky=pref==='on';
+}catch{}
+function syncSky(){
+ const enabled=animateSky&&!motion.matches;
+ skySwitch.checked=enabled;
+ skySwitch.disabled=motion.matches;
+ skySwitch.parentElement.title=motion.matches?'Disabled by your device’s reduced motion preference':'';
+ landscape.classList.toggle('sky-enabled',enabled);
+}
+function pauseSky(){
+ landscape.classList.toggle('sky-paused',document.hidden||skyHidden);
+}
+let skyHidden=false;
+skySwitch.onchange=()=>{
+ animateSky=skySwitch.checked;
+ try{localStorage.setItem('widgetking.sky',animateSky?'on':'off')}catch{}
+ syncSky();
+};
+watchMedia(motion,syncSky);
+document.addEventListener('visibilitychange',pauseSky);
+syncSky();
+pauseSky();
+
+// Keep the small-screen compositing budget for the sky and touch scrolling.
+const lightScene=matchMedia('(max-width:760px), (max-height:540px)');
 const soft=document.createElement('div');
 soft.className='soft-focus';
-soft.append(...Array.from(landscape.children,element=>element.cloneNode(false)));
-landscape.append(soft);
+function syncFocusLayer(){
+ if(lightScene.matches||motion.matches||navigator.connection?.saveData||navigator.deviceMemory<=2){
+   soft.remove();
+ }else if(!soft.isConnected){
+   if(!soft.childElementCount)soft.append(...all('.backdrop > .wall').map(element=>element.cloneNode(false)));
+   landscape.insertBefore(soft,$('.sky'));
+ }
+}
+watchMedia(lightScene,()=>{syncFocusLayer();previousScene='';measureLandscape()});
+watchMedia(motion,syncFocusLayer);
+syncFocusLayer();
 let geometry,sceneFrame=0,previousScene='';
 function blend(x){
  const t=Math.min(1,Math.max(0,x));
@@ -380,7 +425,10 @@ function paintLandscape(){
  landscape.style.setProperty('--water',water.toFixed(4));
  landscape.style.setProperty('--haze',(shade+.45*water).toFixed(4));
  landscape.style.transform=offset||focus?'translate3d(0,'+offset+'px,0) scale('+(1+.055*focus).toFixed(5)+')':'none';
- soft.style.opacity=focus.toFixed(4);
+ if(soft.isConnected)soft.style.opacity=focus.toFixed(4);
+ const strength=1-blend(away*1.45);
+ landscape.style.setProperty('--sky-opacity',strength.toFixed(3));
+ if(skyHidden!==(strength===0)){skyHidden=strength===0;pauseSky()}
 }
 function measureLandscape(){
  const height=Math.max(innerHeight,desk.offsetHeight);
@@ -441,10 +489,12 @@ window.addEventListener('scroll',()=>{
  if(!wheelFrame&&!sceneFrame)sceneFrame=requestAnimationFrame(paintLandscape);
 },{passive:true});
 window.addEventListener('resize',measureLandscape);
-motion.addEventListener('change',()=>{cancelWheel();measureLandscape()});
-const pageSize=new ResizeObserver(measureLandscape);
-pageSize.observe(desk);
-pageSize.observe($('.below'));
+watchMedia(motion,()=>{cancelWheel();previousScene='';measureLandscape()});
+if(window.ResizeObserver){
+ const pageSize=new ResizeObserver(measureLandscape);
+ pageSize.observe(desk);
+ pageSize.observe($('.below'));
+}else document.addEventListener('toggle',measureLandscape,true);
 measureLandscape();
 
 // The OS draws the cursor at the true pointer location. Only its feedback
@@ -482,7 +532,7 @@ function pointerMove(e){
 }
 document.addEventListener('pointermove',pointerMove,{passive:true});
 document.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='mouse'||e.button!==0||motion.matches||!mouse.matches||$('dialog').open)return;
+ if(!ring.animate||e.pointerType!=='mouse'||e.button!==0||motion.matches||!mouse.matches||$('dialog').open)return;
  const pulse=document.createElement('div');
  pulse.className='cursor-pulse';
  pulse.style.left=e.clientX+'px';pulse.style.top=e.clientY+'px';
@@ -496,8 +546,8 @@ document.addEventListener('pointerup',()=>ring.classList.remove('held'));
 for(const event of ['pointerleave','pointercancel','visibilitychange','keydown'])document.addEventListener(event,clearRing);
 window.addEventListener('blur',clearRing);
 window.addEventListener('scroll',clearRing,{passive:true});
-motion.addEventListener('change',clearRing);
-mouse.addEventListener('change',clearRing);
+watchMedia(motion,clearRing);
+watchMedia(mouse,clearRing);
 
 $('#openWidget').onclick=()=>{
  priorLayout=toggles.map(b=>b.checked); toggles.forEach(b=>b.checked=b.dataset.widget===activeTab);playground(true);

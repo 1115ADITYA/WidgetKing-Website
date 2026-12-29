@@ -2,7 +2,7 @@
 
 Lifetime desktop license · $16 USD · one activation · at least one year of updates.
 
-A browser-based preview of openWidget for Windows and Linux. Move the clock, try the stopwatch and focus timer, or compare five colour themes across three wallpapers. The system monitor uses sample readings.
+A browser-based preview of openWidget for Windows and Linux. Move the clock, try the stopwatch and focus timer, or try five interactive widgets in the Try widgets section. The system monitor uses sample readings.
 
 ## Animated wallpapers
 
@@ -37,4 +37,4 @@ node build.cjs
 - `dist/app.js` handles the widgets, loading screen, scrolling and pointer feedback.
 - `dist/*-LICENSE.txt` contains the licences for the bundled fonts.
 
-Publish the contents of `dist/` on a static web server. This repository contains the website and browser demo only. Desktop app code and installers are separate.
+Publish the contents of `dist/` on a static web server. This repository contains the website and browser demo only. The five sandboxed browser demos in demos.js use session-only state managed by showcase.js. Desktop services, accounts and installers are separate.

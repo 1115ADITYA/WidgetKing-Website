@@ -222,7 +222,7 @@ function selectTheme(theme,mode){
  all('[data-mode-select]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modeSelect===root.dataset.mode));
  try{localStorage.setItem('openwidget.palette',JSON.stringify({theme,mode:root.dataset.mode}))}catch{}
 }
-for(const group of all('.themeList,.themeBar')){
+for(const group of all('.themeList')){
  for(const name of themeNames){
   const button=document.createElement('button');
   button.dataset.pick=name.toLowerCase();
@@ -282,7 +282,7 @@ document.addEventListener('keydown',e=>{
  closeMenus();concealed=!concealed;syncWidgets();if(concealed)announce('Press W to show widgets');
  }
 });
-// Keep the illustrated screen and comparison in sync with the actual playground.
+// Keep the illustrated screen in sync with the actual playground.
 function sampleOf(id){
  const copy=$('#'+id).cloneNode(true);
  copy.removeAttribute('style');copy.hidden=false;
@@ -311,7 +311,6 @@ function mirror(){
  all('.below .start,.below .watchLabel,.below .centis').forEach(el=>el.innerHTML=$('#focus .'+el.classList[0]).innerHTML);
  all('.below .track div').forEach(el=>el.style.width=$('#focus .track div').style.width);
 }
-all('.pair').forEach(pair=>pair.append(sampleOf('clock'), sampleOf('focus')));
 const screens={
  clock:['alpine','Try the clock','Your local time and date, in 12 or 24 hours.'],
  stats:['aurora','Try the monitor','Try three sample views of memory, CPU and battery.'],
@@ -335,27 +334,6 @@ $('.cat').onclick=()=>{
    cat.classList.remove('petted');all('.cat span').forEach(s=>s.textContent='z');
  },3400);
 };
-const compare=$('.compare'),slider=$('.compare input');
-slider.oninput=()=>{
- compare.style.setProperty('--split',slider.value+'%');
- compare.style.setProperty('--offset',slider.value+'cqw');
- $('#features').style.setProperty('--daylight',(slider.value*1.48-24)+'%');
- slider.setAttribute('aria-valuetext',slider.value+'% light');
-};
-$('#swap').onclick=()=>{
- const watch=compare.classList.toggle('watch-preview');
- $('#swap span').textContent=watch?'Show clock':'Show stopwatch';
-};
-$('#clearView').onclick=()=>{
- const hidden=compare.classList.toggle('clear');
- $('#clearView span').textContent=hidden?'Show widgets':'Hide widgets';
- $('#swap').disabled=hidden;
-};
-document.addEventListener('keydown',e=>{
- if(e.key.toLowerCase()!=='w'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('dialog').open||document.body.classList.contains('playing'))return;
- const bounds=compare.getBoundingClientRect();
- if(bounds.top<innerHeight*.8&&bounds.bottom>innerHeight*.2)$('#clearView').click();
-});
 // The wallpaper stays mounted while scrolling. Blend a pre-blurred layer
 // instead of re-running a different large blur on every wheel tick.
 const landscape=$('.backdrop');
@@ -522,7 +500,7 @@ function clearRing(){
 }
 function pointerMove(e){
  if(e.pointerType!=='mouse'||!mouse.matches||motion.matches||$('dialog').open){clearRing();return}
- const target=e.target.closest('button,a,summary,label,.widget,.compare');
+ const target=e.target.closest('button,a,summary,label,.widget');
  if(!target||target.disabled){clearRing();return}
  mx=e.clientX;my=e.clientY;
  if(!highlight){

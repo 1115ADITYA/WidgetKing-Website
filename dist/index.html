@@ -11,6 +11,8 @@
 <script>document.documentElement.classList.add("starting");setTimeout(()=>document.documentElement.classList.remove("starting"),5000)</script>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<script defer src="demos.js"></script>
+<script defer src="showcase.js"></script>
 </head>
 <body data-theme="sage" data-mode="day">
 <div id="welcome" role="status" aria-label="Loading openWidget"><div class="welcome-inner"><div class="brand"><img class="app-logo" src="openwidget.png" width="40" height="40" alt="">openWidget</div><div class="loading-rail"><span class="loading-line"></span></div></div></div>
@@ -49,7 +51,7 @@
   </div>
   <header>
     <a class="brand" href="#desktop"><img class="app-logo" src="openwidget.png" width="40" height="40" alt="">openWidget</a>
-    <nav><a href="#widgets">Widgets</a><a href="#features">Themes</a><a href="#faq">FAQ</a></nav>
+    <nav><a href="#widgets">Widgets</a><a href="#features">Try widgets</a><a href="#faq">FAQ</a></nav>
     <button class="download top" data-download>Buy · $16</button>
     <button class="menu iconbtn" aria-label="Toggle navigation" aria-expanded="false"><i data-icon="menu"></i></button>
   </header>
@@ -138,27 +140,14 @@
     </div>
   </section>
 
-    <section id="features" aria-labelledby="features-title">
-      <div class="feature-intro">
-        <h2 id="features-title">Light or <em>dark?</em></h2>
-        <p>Pick a palette and drag the divider to compare.</p>
-        <div class="themeBar" role="group" aria-label="Compare colour themes"></div>
-      </div>
-      <div class="compare">
-        <div class="pane moonlight" aria-hidden="true">
-          <div class="glass-name"><i data-icon="moon"></i>Dark</div>
-          <div class="pair" inert></div>
+    <section id="features" aria-label="Try five openWidget widgets" data-scene="alpine">
+      <div class="demo-tabs" role="group" aria-label="Choose a widget"></div>
+      <div class="demo-layout">
+        <div aria-live="polite">
+          <h2>On your <em>mark.</em></h2>
+          <p>Press the top button to start or stop. Use the side button to reset.</p>
         </div>
-        <div class="pane alpine light" aria-hidden="true">
-          <div class="glass-name"><i data-icon="sun"></i>Light</div>
-          <div class="pair" inert></div>
-        </div>
-        <div class="split" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></svg></b></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Compare light and dark themes" aria-valuetext="50% light">
-      </div>
-      <div class="scene-tools">
-        <button id="swap"><i data-icon="timer"></i><span>Show stopwatch</span></button>
-        <button id="clearView"><i data-icon="eye"></i><span>Hide widgets</span><kbd>W</kbd></button>
+        <div class="demo-stage"></div>
       </div>
     </section>
     <section id="faq" aria-labelledby="faq-title">

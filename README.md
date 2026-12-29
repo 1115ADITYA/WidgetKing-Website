@@ -1,8 +1,8 @@
-# WidgetKing Website
+# openWidget Website
 
-[Live website](https://widgetking.blondesequoia11.chatgpt.site/)
+Lifetime desktop license · $16 USD · one activation · at least one year of updates.
 
-A browser-based preview of WidgetKing for Windows and macOS. Move the clock, try the stopwatch and focus timer, or compare five colour themes across three wallpapers. The system monitor uses sample readings.
+A browser-based preview of openWidget for Windows and Linux. Move the clock, try the stopwatch and focus timer, or compare five colour themes across three wallpapers. The system monitor uses sample readings.
 
 ## Animated wallpapers
 
@@ -22,7 +22,7 @@ Then open [localhost](http://127.0.0.1:8000/).
 
 ## Offline playground
 
-Open `dist/WidgetKing.html` directly in your browser to use the playground offline. It bundles the scripts, styles, images and fonts into one HTML file.
+Open `dist/openWidget.html` directly in your browser to use the playground offline. It bundles the scripts, styles, images and fonts into one HTML file.
 
 After editing the website, rebuild the offline file with Node.js.
 

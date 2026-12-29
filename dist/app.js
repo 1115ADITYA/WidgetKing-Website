@@ -39,8 +39,6 @@ preloadDesktop();
 const icons={
  chevron:'M6 9l6 6 6-6',
  moon:'<path d="M21 13a9.5 9.5 0 1 1-10-10 8 8 0 0 0 10 10Z"/>',
- crown:'<path fill="currentColor" stroke="none" d="M1 6.5a1 1 0 0 1 1.6-.9l4.7 3.7 3.8-6.5a1 1 0 0 1 1.8 0l3.8 6.5 4.7-3.7a1 1 0 0 1 1.6.9L20 17H4zM5 19h14a1.3 1.3 0 1 1 0 2.6H5A1.3 1.3 0 0 1 5 19Z"/>',
- apple:'<path stroke="none" fill="currentColor" d="M16.8 1c0 2.3-1.8 4.9-4.5 5 0-2.3 1.7-4.7 4.5-5ZM20 8.5c-4.4 2.6-3.3 7.5.6 9.1-1.3 3-3.2 5.5-5.1 5.2-1.6-.4-2-1.3-4.9-.4-2.4 1-3.6.2-5.6-2.8C1 13.1 2.6 6.4 8.4 6.2c2-.1 3.2 1.5 5 .6C16.1 5.6 18.6 6.4 20 8.5Z"/>',
  windows:'<path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/>',
  download:'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
  expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',
@@ -210,11 +208,11 @@ function syncWidgets(){
 }
 toggles.forEach(box=>box.onchange=()=>{concealed=false;syncWidgets()});
 $('#lock').onchange=e=>desk.classList.toggle('locked',e.target.checked);
-// Colours sampled from the WidgetKing desktop designs.
+// Colours sampled from the openWidget desktop designs.
 const themeNames=['Sage','Plum','Slate','Sunflower','Ember'];
 const root=document.body;
 let saved={};
-try{saved=JSON.parse(localStorage.getItem('widgetking.palette')||'{}')||{}}catch{}
+try{saved=JSON.parse(localStorage.getItem('openwidget.palette')||'{}')||{}}catch{}
 function selectTheme(theme,mode){
  if(!themeNames.some(name=>name.toLowerCase()===theme))theme='sage';
  root.dataset.theme=theme;root.dataset.mode=mode==='night'?'night':'day';
@@ -222,7 +220,7 @@ function selectTheme(theme,mode){
  $('.paletteName').textContent=themeNames.find(t=>t.toLowerCase()===theme);
  all('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===theme));
  all('[data-mode-select]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modeSelect===root.dataset.mode));
- try{localStorage.setItem('widgetking.palette',JSON.stringify({theme,mode:root.dataset.mode}))}catch{}
+ try{localStorage.setItem('openwidget.palette',JSON.stringify({theme,mode:root.dataset.mode}))}catch{}
 }
 for(const group of all('.themeList,.themeBar')){
  for(const name of themeNames){
@@ -366,7 +364,7 @@ function watchMedia(query,handler){
 }
 let animateSky=!navigator.connection?.saveData&&!reducedData.matches;
 try{
- const pref=localStorage.getItem('widgetking.sky');
+ const pref=localStorage.getItem('openwidget.sky');
  if(pref!==null)animateSky=pref==='on';
 }catch{}
 function syncSky(){
@@ -382,7 +380,7 @@ function pauseSky(){
 let skyHidden=false;
 skySwitch.onchange=()=>{
  animateSky=skySwitch.checked;
- try{localStorage.setItem('widgetking.sky',animateSky?'on':'off')}catch{}
+ try{localStorage.setItem('openwidget.sky',animateSky?'on':'off')}catch{}
  syncSky();
 };
 watchMedia(motion,syncSky);

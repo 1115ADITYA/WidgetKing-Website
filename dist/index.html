@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WidgetKing — Floating desktop widgets</title>
-<meta name="description" content="Build a desktop that feels like yours. Try WidgetKing’s floating clock, stopwatch, focus timer and system monitor on three illustrated wallpapers.">
-<link rel="icon" href="crown.svg">
+<title>openWidget — Floating desktop widgets</title>
+<meta name="description" content="Pin notes, timers, system stats and more on Windows and Linux. Explore 45 widget designs with a $16 lifetime license.">
+<link rel="icon" href="openwidget.png">
 <link rel="preload" href="alpine.webp" as="image" fetchpriority="high">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("starting");setTimeout(()=>document.documentElement.classList.remove("starting"),5000)</script>
@@ -13,7 +13,7 @@
 <script defer src="app.js"></script>
 </head>
 <body data-theme="sage" data-mode="day">
-<div id="welcome" role="status" aria-label="Loading WidgetKing"><div class="welcome-inner"><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M1 6.5a1 1 0 0 1 1.6-.9l4.7 3.7 3.8-6.5a1 1 0 0 1 1.8 0l3.8 6.5 4.7-3.7a1 1 0 0 1 1.6.9L20 17H4zM5 19h14a1.3 1.3 0 1 1 0 2.6H5A1.3 1.3 0 0 1 5 19Z"/></svg>WidgetKing</div><div class="loading-rail"><span class="loading-line"></span></div></div></div>
+<div id="welcome" role="status" aria-label="Loading openWidget"><div class="welcome-inner"><div class="brand"><img class="app-logo" src="openwidget.png" width="40" height="40" alt="">openWidget</div><div class="loading-rail"><span class="loading-line"></span></div></div></div>
 <main>
 <section id="desktop" class="desktop" data-scene="alpine" aria-label="Interactive desktop preview">
   <div class="backdrop" aria-hidden="true"><div class="wall alpine"></div><div class="wall coast"></div><div class="wall aurora"></div>
@@ -48,20 +48,20 @@
     </div>
   </div>
   <header>
-    <a class="brand" href="#desktop"><i data-icon="crown"></i>WidgetKing</a>
+    <a class="brand" href="#desktop"><img class="app-logo" src="openwidget.png" width="40" height="40" alt="">openWidget</a>
     <nav><a href="#widgets">Widgets</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
-    <button class="download top" data-download><i data-icon="download"></i> Download</button>
+    <button class="download top" data-download>Get · $16</button>
     <button class="menu iconbtn" aria-label="Toggle navigation" aria-expanded="false"><i data-icon="menu"></i></button>
   </header>
   <div class="intro">
     <h1>Your desktop, <em>elevated.</em></h1>
-    <p>A floating clock, stopwatch, and system monitor<br class="wide"> for your Windows or macOS desktop.</p>
+    <p>Pin notes, timers and system stats to your desktop.<br class="wide"> 45 widget designs for Windows and Linux.</p>
     <div class="actions">
-      <button class="primary" data-download><i data-icon="windows"></i><i data-icon="apple"></i><span>Get free demo</span></button>
+      <button class="primary" data-download>Lifetime · $16</button>
       <button class="secondary" id="try"><i data-icon="expand"></i>Try playground</button>
     </div>
   </div>
-  <div class="playTop"><span class="brand"><i data-icon="crown"></i>WidgetKing</span><button class="closePlay secondary"><i data-icon="shrink"></i>Exit playground</button></div>
+  <div class="playTop"><span class="brand"><img class="app-logo" src="openwidget.png" width="40" height="40" alt="">openWidget</span><button class="closePlay secondary"><i data-icon="shrink"></i>Exit playground</button></div>
   <div id="surface">
     <article id="clock" class="widget" tabindex="0" aria-label="Clock. Move using arrow keys.">
       <div class="hint">Drag me!<svg viewBox="0 0 75 49" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4C10 25 30 42 68 32M54 24Q64 29 70 31L60 45"/></svg></div>
@@ -165,20 +165,20 @@
       <div class="wrap lake-info">
         <div class="faq-title">
           <h2 id="faq-title">Still <em>curious?</em></h2>
-          <button class="lake-download" data-download><i data-icon="download"></i>Get free demo</button>
+          <button class="lake-download" data-download>Get lifetime access · $16</button>
         </div>
         <div class="questions">
-          <details name="faq"><summary>Can I use WidgetKing offline?</summary><p>Yes. Download the free playground and open the HTML file in your browser. The artwork, clock, stopwatch and timer all work without a connection.</p></details>
-          <details name="faq"><summary>Does it run directly on my desktop?</summary><p>The demo runs in a browser tab on Windows or macOS. The native installers for floating widgets on your wallpaper are coming soon.</p></details>
-          <details name="faq"><summary>Are the system readings live?</summary><p>The clock, stopwatch and timer use your device’s time. The memory dial, CPU graph and battery readings are simulated, so the demo never needs access to your hardware.</p></details>
-          <details name="faq"><summary>How do I change a widget’s appearance?</summary><p>Open the colour swatch in the desktop dock to choose a palette and switch between light and dark. Use the layers button on the memory widget to change the readout. Tap Stopwatch to choose a focus timer instead.</p></details>
-          <details name="faq"><summary>How do I lock or reset my layout?</summary><p>Drag the widgets into place in the playground, then open the sliders menu and turn on Lock positions. The circular reset button restores all three widgets without stopping your timer.</p></details>
-          <details name="faq"><summary>Can I hide all the widgets at once?</summary><p>Press W in the playground to hide the widgets. Press it again to bring them back. To hide just one, use the sliders menu next to the wallpapers.</p></details>
+          <details name="faq"><summary>What does $16 include?</summary><p>Pay once for lifetime access on one installation. Updates are included for at least one year from purchase. There’s no subscription.</p></details>
+          <details name="faq"><summary>Which computers are supported?</summary><p>Choose the Windows installer, Fedora RPM or Debian and Ubuntu DEB for 64-bit Intel or AMD computers. Windows may show an unknown publisher warning because the installer is unsigned.</p></details>
+          <details name="faq"><summary>How do I activate openWidget?</summary><p>Enter the license key from your Gumroad receipt. To switch computers, contact the seller from your purchase email for an activation reset.</p></details>
+          <details name="faq"><summary>Can I use it offline?</summary><p>After activation, you can use local widgets offline for up to 30 days between license checks. Weather, headlines and other online widgets need a connection.</p></details>
+          <details name="faq"><summary>What can I pin?</summary><p>Keep a countdown, your calendar, a to-do list or a favorite photo on your desktop. Press Ctrl + Alt + W to open the floating workspace and drag a widget to Pin.</p></details>
+          <details name="faq"><summary>Is this playground the desktop app?</summary><p>The playground is a browser preview with simulated system readings. Try dragging a widget or changing the wallpaper. The desktop app runs separately and reads system data from your computer.</p></details>
         </div>
       </div>
       <footer>
         <div class="wrap">
-          <a class="brand" href="#desktop"><i data-icon="crown"></i>WidgetKing</a>
+          <a class="brand" href="#desktop"><img class="app-logo" src="openwidget.png" width="40" height="40" alt="">openWidget</a>
           <a href="#desktop" class="back">Back to desktop</a>
         </div>
       </footer>
@@ -186,13 +186,14 @@
 </div>
 </main>
 <dialog aria-labelledby="dlTitle">
-  <div class="alpine poster"><i data-icon="crown"></i><button class="iconbtn dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
-  <div class="info"><h3 id="dlTitle">Get WidgetKing</h3>
-  <p>Take the playground offline. Open the downloaded HTML file in your browser to use the clock, stopwatch, focus timer and simulated system monitor.</p>
-  <a class="primary" download="WidgetKing.html" href="WidgetKing.html"><i data-icon="download"></i>Download offline playground</a>
-  <p class="backup">If the download doesn’t start, <a href="WidgetKing.html" target="_blank" rel="noopener">open the demo</a> and use Save page as.</p>
-  <div class="availability"><i data-icon="windows"></i>Windows installer<span>Coming soon</span></div>
-  <div class="availability"><i data-icon="apple"></i>macOS installer<span>Coming soon</span></div>
+  <div class="alpine poster"><img class="app-logo" src="openwidget.png" width="40" height="40" alt=""><button class="iconbtn dismiss" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="info">
+    <h3 id="dlTitle">openWidget <em>Lifetime</em></h3>
+    <div class="price"><strong>$16</strong> USD · Pay once</div>
+    <p>45 widget designs for Windows and Linux. One activation, with updates included for at least one year.</p>
+    <a class="primary checkout" href="https://mayuresh2024.gumroad.com/l/hgfrpk" target="_blank" rel="noopener noreferrer">Buy on Gumroad · $16</a>
+    <p class="backup">Your Gumroad receipt includes your license key. Connect at least once every 30 days to verify it.</p>
+    <a class="offline-link" download="openWidget.html" href="openWidget.html">Download the offline playground</a>
   </div>
 </dialog>
 </body></html>

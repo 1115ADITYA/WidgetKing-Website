@@ -340,7 +340,10 @@ slider.oninput=()=>{
  compare.style.setProperty('--split',slider.value+'%');
  slider.setAttribute('aria-valuetext',slider.value+'% light');
 };
-$('#swap').onclick=()=>compare.classList.toggle('swapped');
+$('#swap').onclick=()=>{
+ const watch=compare.classList.toggle('watch-preview');
+ $('#swap span').textContent=watch?'Show clock':'Show stopwatch';
+};
 $('#clearView').onclick=()=>{
  const hidden=compare.classList.toggle('clear');
  $('#clearView span').textContent=hidden?'Show widgets':'Hide widgets';

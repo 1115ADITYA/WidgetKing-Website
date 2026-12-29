@@ -338,6 +338,8 @@ $('.cat').onclick=()=>{
 const compare=$('.compare'),slider=$('.compare input');
 slider.oninput=()=>{
  compare.style.setProperty('--split',slider.value+'%');
+ compare.style.setProperty('--offset',slider.value+'cqw');
+ $('#features').style.setProperty('--daylight',(slider.value*1.48-24)+'%');
  slider.setAttribute('aria-valuetext',slider.value+'% light');
 };
 $('#swap').onclick=()=>{
